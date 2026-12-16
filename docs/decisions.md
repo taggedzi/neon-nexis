@@ -1,5 +1,25 @@
 # Project decisions
 
+## 2026-12-16 — Patch development-only Dependabot findings
+
+- Decision: Keep ESLint at 10.13.0. Override `cross-spawn` to 7.1.2 and
+  `minimatch` to 11.0.13, and pin `terser` to 5.51.3, including the copy used by
+  `html-minifier-terser`. Do not add these packages to the game client.
+- Approval: Owner instruction on 2026-12-16 to address the open Dependabot
+  alerts.
+- Rationale: Alerts 5 and 9 need `minimatch` 11.0.8 or newer. `npm audit` also
+  reports `GHSA-3924-r96c-gp9w`, which needs 11.0.10 or newer, so the override
+  uses the current 11.0.13 release. Alerts 8 and 10 need `cross-spawn` 7.1.1
+  or newer; 7.1.2 is the current 7.x release. Alerts 6 and 7 need `terser`
+  5.51.3. ESLint 10.17.0 still declares `minimatch` `^11.0.5` and
+  `cross-spawn` `^7.0.6`, so those ranges still allow the vulnerable releases.
+  The overrides select the patched releases without an ESLint upgrade.
+- Consequences: All three packages stay development-only. The 2026-11-01
+  `minimatch` 11.0.3 override and the 2026-11-02 Terser 5.51.2 pin are
+  superseded for version selection only. Minification behavior is unchanged.
+- Supersedes: The version pins in the 2026-11-01 minimatch decision and the
+  Terser version in the 2026-11-02 production-minification decision.
+
 ## 2026-11-10 - Deliver the current public changes to GitHub main
 
 - Decision: Push the tracked packaging changes on `fix/website-coop-package`,
