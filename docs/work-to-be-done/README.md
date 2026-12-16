@@ -19,7 +19,7 @@ in [the decision log](../decisions.md).
 
 | Issue | Status |
 | --- | --- |
-| [#81 — Site level advanced difficulty control](gh-081-site-difficulty.md) | Implemented — needs validation |
+| [#81 — Site level advanced difficulty control](gh-081-site-difficulty.md) | Done |
 
 ## Local backlog
 

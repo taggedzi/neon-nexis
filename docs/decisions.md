@@ -6,9 +6,10 @@
   site. Do not add a compile step or a backend admin panel. The shipped file
   keeps the current Easy, Medium, Hard, and Hardcore combat. Hardcore's
   one-life rules stay in code.
-- Approval: Implementation choice while completing GitHub issue 81. The issue
-  asked to precompile the settings. This repository has no game compile step,
-  and the project rules forbid a new build pipeline without an owner decision.
+- Approval: Implementation choice while completing GitHub issue 81, confirmed
+  by the owner on 2026-12-16 after checking the workflow. The issue asked to
+  precompile the settings. This repository has no game compile step, and the
+  project rules forbid a new build pipeline without an owner decision.
 - Rationale: The four skill levels already exist. A data file can change enemy
   count, health, damage, speed, wave gap, and the ramp without a second enemy
   table or a protocol change.

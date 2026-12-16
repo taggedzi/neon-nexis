@@ -1,6 +1,6 @@
 # GitHub #81 — Site level advanced difficulty control
 
-Status: Implemented — needs validation
+Status: Done
 
 An admin needs to set enemy count, health, damage, speed, wave gap, and the
 ramp for Easy, Medium, Hard, and Hardcore before the site is published. See
@@ -20,8 +20,8 @@ ramp for Easy, Medium, Hard, and Hardcore before the site is published. See
       warning. The page still loads.
 - [x] Instructions name the file, the publish step, and the effect of each value.
 - [x] Hardcore still ends the run on death and removes that run's checkpoint.
-- [ ] Owner confirms that editing the static file, then publishing it, is the
-      intended admin workflow.
+- [x] Owner confirmed on 2026-12-16 that editing the static file, then
+      publishing it, is the intended admin workflow.
 
 ## Implementation and validation
 
@@ -94,7 +94,8 @@ decision. The choice is recorded in [the decision log](../decisions.md).
   that focus, then moves to the summary. It scrolls Driving into view before
   the click. The test does not exercise difficulty.
 
-### Remaining
+### Owner confirmation — 2026-12-16
 
-The owner still needs to confirm that editing `js/site-difficulty.js` and
-publishing the static site is the intended admin workflow.
+The owner checked the workflow and confirmed that it works. Editing
+`js/site-difficulty.js` and publishing the static site is the accepted admin
+workflow. No acceptance item remains.
