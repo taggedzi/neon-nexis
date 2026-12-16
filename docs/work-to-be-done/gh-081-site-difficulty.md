@@ -68,6 +68,7 @@ decision. The choice is recorded in [the decision log](../decisions.md).
 
 ### Checks — 2026-12-16
 
+- Implementation commit: `53a5d07`.
 - `npm run check` passed on Windows with Node 26.15.0. Syntax and lint passed.
   Unit checks passed, including `tools/check-site-difficulty.cjs`. The browser
   phase passed 224 tests and skipped 2. Those skips are the existing scripted
