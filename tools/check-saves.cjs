@@ -20,7 +20,7 @@ const box = {
   }
 };
 vm.createContext(box);
-for (const file of ['util', 'content', 'game', 'driving', 'ships', 'world', 'maps', 'enemies', 'save-policy']) {
+for (const file of ['util', 'site-difficulty', 'difficulty', 'content', 'game', 'driving', 'ships', 'world', 'maps', 'enemies', 'save-policy']) {
   vm.runInContext(fs.readFileSync(path.join(__dirname, '../js', file + '.js'), 'utf8'), box);
 }
 const N = box.window.NEON;

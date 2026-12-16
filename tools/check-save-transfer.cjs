@@ -19,7 +19,7 @@ const box = {
   }
 };
 vm.createContext(box);
-for (const file of ['util', 'content', 'game', 'save-policy', 'loadouts', 'profile', 'save-transfer']) {
+for (const file of ['util', 'site-difficulty', 'difficulty', 'content', 'game', 'save-policy', 'loadouts', 'profile', 'save-transfer']) {
   vm.runInContext(fs.readFileSync(path.join(__dirname, '../js', file + '.js'), 'utf8'), box);
 }
 // Keep historical formats under their original pre-cutover compatibility rules.

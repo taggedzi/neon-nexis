@@ -10,7 +10,7 @@ const N = { PROGRESSION_ENABLED: true, TAU: Math.PI * 2, clamp: (v, a, b) => Mat
 const localStorage = { getItem: key => memory.get(key) ?? null,
   setItem: (key, value) => memory.set(key, String(value)), removeItem: key => memory.delete(key) };
 const context = vm.createContext({ window: { NEON: N }, localStorage, console });
-for (const name of ['content', 'progression-content', 'progression-stats', 'progression-defense',
+for (const name of ['site-difficulty', 'difficulty', 'content', 'progression-content', 'progression-stats', 'progression-defense',
   'progression-equipment', 'progression-rewards', 'loadouts', 'progression-persistence', 'save-policy']) {
   vm.runInContext(readFileSync('js/' + name + '.js', 'utf8'), context);
 }

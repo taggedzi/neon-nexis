@@ -480,11 +480,13 @@ UI.showShipSelection=function(){
 };
 
 function skillNote(id){
-  return id==='hardcore'
-    ? 'HARD COMBAT // ONE LIFE. NO RESTORE OR REVIVES. RUN CHECKPOINT LOST ON DEATH. FRESH PILOTS ONLY.'
-    : id==='medium'?'ORIGINAL COMBAT SETTINGS.'
-      : id==='easy'?'FEWER, WEAKER AND SLOWER ENEMIES. MORE TIME BETWEEN WAVES.'
-        :'MORE, STRONGER AND FASTER ENEMIES. LESS TIME BETWEEN WAVES.';
+  if(N.skillUsesBaseline(id)){
+    if(id==='hardcore')return 'HARD COMBAT // ONE LIFE. NO RESTORE OR REVIVES. RUN CHECKPOINT LOST ON DEATH. FRESH PILOTS ONLY.';
+    if(id==='medium')return 'ORIGINAL COMBAT SETTINGS.';
+    if(id==='easy')return 'FEWER, WEAKER AND SLOWER ENEMIES. MORE TIME BETWEEN WAVES.';
+    return 'MORE, STRONGER AND FASTER ENEMIES. LESS TIME BETWEEN WAVES.';
+  }
+  return N.skillSummary(id);
 }
 function chooseSkill(id){
   G.settings.skill=id;

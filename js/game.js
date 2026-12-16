@@ -1019,7 +1019,7 @@ G.addBolt=function(points,color,life=.14,width=2){
 };
 G.explode=function(x,y,radius,damage,color,owner='player',opts={}){
   if(owner==='enemy'){
-    damage*=N.skillOf(G.run?.skill).strength;
+    damage*=N.skillOf(G.run?.skill).damage;
   }
   if(N.Coop) N.Coop.onExplosion(x,y,radius,color);
   G.addRing(x,y,radius,color,opts.life||.42,opts.width||2.2);

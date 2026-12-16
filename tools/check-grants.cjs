@@ -17,7 +17,7 @@ const box = {
 };
 box.window.addEventListener = () => {};
 vm.createContext(box);
-for (const file of ['util', 'content', 'ships', 'world', 'game', 'coop', 'sim']) {
+for (const file of ['util', 'site-difficulty', 'difficulty', 'content', 'ships', 'world', 'game', 'coop', 'sim']) {
   vm.runInContext(fs.readFileSync(path.join(__dirname, '../js', file + '.js'), 'utf8'), box);
 }
 

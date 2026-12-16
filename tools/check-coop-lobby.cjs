@@ -10,7 +10,7 @@ const sandbox = { setTimeout, clearTimeout, location: {search:''} };
 sandbox.window = sandbox;
 sandbox.NEON = {};
 vm.createContext(sandbox);
-for(const file of ['util','content','game','ships','loadouts']){
+for(const file of ['util','site-difficulty','difficulty','content','game','ships','loadouts']){
   vm.runInContext(fs.readFileSync(path.join(__dirname,'..','js',file+'.js'),'utf8'),sandbox);
 }
 vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'js', 'coop-host.js'), 'utf8'), sandbox, { filename: 'js/coop-host.js' });

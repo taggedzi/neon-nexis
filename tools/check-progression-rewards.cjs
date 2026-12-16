@@ -3,7 +3,7 @@ const {readFileSync} = require('node:fs');
 const vm = require('node:vm');
 const N = {TAU:Math.PI * 2, clamp:(value, min, max) => Math.max(min, Math.min(max, value))};
 const context = vm.createContext({window:{NEON:N}});
-for (const file of ['content', 'progression-content', 'progression-stats', 'progression-offense',
+for (const file of ['site-difficulty', 'difficulty', 'content', 'progression-content', 'progression-stats', 'progression-offense',
   'progression-defense', 'progression-equipment', 'progression-rewards', 'progression-persistence']) {
   vm.runInContext(readFileSync('js/' + file + '.js', 'utf8'), context);
 }
