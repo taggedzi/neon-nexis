@@ -87,6 +87,11 @@ decision. The choice is recorded in [the decision log](../decisions.md).
   issue 005 cadence. Co-op Hardcore death tests still pass.
 - No performance claim. The shipped file does not change default combat, so
   this pass is not a new balance playtest.
+- Two later pre-push runs of the same suite failed in
+  `tools/ci/menu-layout.spec.cjs`, on the settings disclosure test. The Driving
+  button stayed hidden after Enter. That test passed in the full suite above,
+  and it passed twice when run alone on Firefox. It does not exercise
+  difficulty. The branch was not pushed.
 
 ### Remaining
 
