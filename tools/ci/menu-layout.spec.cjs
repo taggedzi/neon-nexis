@@ -163,9 +163,16 @@ test('disclosures and settings groups preserve selection, help state and control
   await expect(keyboard.locator('[data-toggle="capturePointer"]')).toHaveCount(1);
   await expect(controller.locator('[data-toggle="rightStickFire"]')).toHaveCount(1);
   await expect(controller.locator('[data-setting="deadzone"]')).toHaveCount(1);
-  await page.locator('[data-help="movement"] summary').focus();
+  // showScreen focuses its first control 30 ms later. Wait for that pass so
+  // Enter cannot activate Back after this test has moved focus.
+  await expect(page.locator('#btn-settings-close')).toBeFocused({ timeout: 15000 });
+  const summary = page.locator('[data-help="movement"] summary');
+  await summary.focus();
+  await expect(summary).toBeFocused();
   await page.keyboard.press('Enter');
-  await page.locator('[data-movement-mode="driving"]').click();
+  const driving = page.locator('[data-movement-mode="driving"]');
+  await driving.evaluate(element => element.scrollIntoView({ block: 'center', inline: 'nearest' }));
+  await driving.click();
   await expect(page.locator('[data-help="movement"]')).toHaveAttribute('open', '');
   await expect(page.locator('[data-movement-mode="driving"]')).toBeFocused();
   await page.locator('[data-help="controller"] summary').focus();
