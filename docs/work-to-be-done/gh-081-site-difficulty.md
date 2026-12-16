@@ -87,11 +87,12 @@ decision. The choice is recorded in [the decision log](../decisions.md).
   issue 005 cadence. Co-op Hardcore death tests still pass.
 - No performance claim. The shipped file does not change default combat, so
   this pass is not a new balance playtest.
-- Two later pre-push runs of the same suite failed in
-  `tools/ci/menu-layout.spec.cjs`, on the settings disclosure test. The Driving
-  button stayed hidden after Enter. That test passed in the full suite above,
-  and it passed twice when run alone on Firefox. It does not exercise
-  difficulty. The branch was not pushed.
+- Three pre-push runs failed in `tools/ci/menu-layout.spec.cjs` on the
+  settings disclosure test. Enter reached Back: `showScreen` focuses its first
+  control 30 ms after the screen opens, and that timer landed after the test
+  had focused the movement summary. The test now waits for Back to receive
+  that focus, then moves to the summary. It scrolls Driving into view before
+  the click. The test does not exercise difficulty.
 
 ### Remaining
 
