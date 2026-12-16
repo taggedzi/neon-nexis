@@ -15,6 +15,12 @@ in [the decision log](../decisions.md).
 | [#72 — Recover co-op roster synchronization](gh-072-roster-recovery.md) | Done |
 | [#73 — Use authoritative Magnet pickup range for co-op guests](gh-073-guest-magnet.md) | Done |
 
+## GitHub features
+
+| Issue | Status |
+| --- | --- |
+| [#81 — Site level advanced difficulty control](gh-081-site-difficulty.md) | Implemented — needs validation |
+
 ## Local backlog
 
 | ID | Issue | Status |

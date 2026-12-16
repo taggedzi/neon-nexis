@@ -12,9 +12,9 @@ const panOf=G.panOf;
 
 function skill(){return N.skillOf(G.run?.skill);}
 function quantity(count){return Math.max(1,Math.round(count*skill().count));}
-function dmgScale(){return 1+(G.run.level-1)*.18+G.level.elapsed/DURATION*.28;}
+function dmgScale(){return 1+N.difficulty.sectorSteps(G.run.level)*.18+N.difficulty.timeFraction(G.level.elapsed,DURATION)*.28;}
 function qualityCap(){const q=G.settings.graphics.quality||'high';return q==='low'?55:q==='medium'?82:120;}
-function spawnProgress(sector){return clamp((sector-1)/(N.SPAWN_TUNING.fullIntensitySector-1),0,1);}
+function spawnProgress(sector){return N.difficulty.spawnProgress(sector);}
 G.enemyPopulationCap=function(sector=G.run.level){
   const start=N.SPAWN_TUNING.gentlePopulationCap;
   return Math.min(qualityCap(),quantity(Math.floor(start+(120-start)*spawnProgress(sector))));
@@ -59,7 +59,7 @@ G.spawnEnemy=function(style,x,y,opts={}){
   if(!opts.requiredEncounter&&G.enemies.length>=G.enemyPopulationCap())return null;
   const role=N.ROLES[style.role]||N.ROLES.rusher;
   const p=(N.Coop&&N.Coop.nearestPlayer)?N.Coop.nearestPlayer(x,y):G.player;
-  const hpScale=dmgScale()*skill().strength;
+  const hpScale=dmgScale()*skill().health;
   const elite=!!(opts.elite||role.elite);
   const boss=!!(opts.boss||role.boss);
   const child=!!opts.minion;
@@ -71,8 +71,8 @@ G.spawnEnemy=function(style,x,y,opts={}){
     id:uid('enemy_'),style:style.id,styleDef:style,role:style.role,name:style.name,
     x:clamp(x,50,G.level.width-50),y:clamp(y,50,G.level.height-50),vx:0,vy:0,
     r:Math.max(8,size),hp:role.hp*hpScale*(child?.38:1)*(opts.elite&&!role.elite?1.75:1)*(boss?1:1),
-    speed:skill().movement*Math.min(360,role.speed*(1+(G.run.level-1)*.018+G.level.elapsed/DURATION*.12)*(.9+Math.random()*.2)),
-    contact:skill().strength*role.contact*(1+(G.run.level-1)*.12+G.level.elapsed/DURATION*.2)*(child?.55:1),
+    speed:skill().movement*Math.min(360,role.speed*(1+N.difficulty.sectorSteps(G.run.level)*.018+N.difficulty.timeFraction(G.level.elapsed,DURATION)*.12)*(.9+Math.random()*.2)),
+    contact:skill().damage*role.contact*(1+N.difficulty.sectorSteps(G.run.level)*.12+N.difficulty.timeFraction(G.level.elapsed,DURATION)*.2)*(child?.55:1),
     xp:role.xp*(1+(G.run.level-1)*.12)*(child?.3:1)*(elite?2.2:1),
     drop:role.drop,dropChance:role.dropChance,attack:role.attack,elite,boss,child,
     color:`hsl(${hue},${sat}%,${light}%)`,hue,
@@ -149,7 +149,7 @@ G.spawnBoss=function(){
   N.Audio.boss();
 };
 G.routineSpawnInterval=function(elapsed,sector){
-  const late=clamp(1.25-elapsed/DURATION*.55-sector*.012,.48,1.25)*N.SPAWN_TUNING.routineIntervalMultiplier;
+  const late=clamp(1.25-N.difficulty.timeFraction(elapsed,DURATION)*.55-N.difficulty.sectorIndex(sector)*.012,.48,1.25)*N.SPAWN_TUNING.routineIntervalMultiplier;
   return (N.SPAWN_TUNING.gentleInterval+(late-N.SPAWN_TUNING.gentleInterval)*spawnProgress(sector))/skill().frequency;
 };
 G.routineSpawnGroup=function(elapsed,sector){

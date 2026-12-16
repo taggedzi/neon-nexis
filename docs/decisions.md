@@ -1,5 +1,23 @@
 # Project decisions
 
+## 2026-12-16 — Publish site difficulty as a static file
+
+- Decision: Admins edit `js/site-difficulty.js` and publish the existing static
+  site. Do not add a compile step or a backend admin panel. The shipped file
+  keeps the current Easy, Medium, Hard, and Hardcore combat. Hardcore's
+  one-life rules stay in code.
+- Approval: Implementation choice while completing GitHub issue 81. The issue
+  asked to precompile the settings. This repository has no game compile step,
+  and the project rules forbid a new build pipeline without an owner decision.
+- Rationale: The four skill levels already exist. A data file can change enemy
+  count, health, damage, speed, wave gap, and the ramp without a second enemy
+  table or a protocol change.
+- Consequences: Players of one deployment share that file. Co-op combat follows
+  the host deployment. Invalid numbers fall back to the shipped value and log a
+  console warning. Instructions live in `docs/site-difficulty.md`.
+- Supersedes: None. The Medium baseline and one-life rules from issue 023
+  remain.
+
 ## 2026-12-16 — Patch development-only Dependabot findings
 
 - Decision: Keep ESLint at 10.13.0. Override `cross-spawn` to 7.1.2 and

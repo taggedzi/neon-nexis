@@ -38,7 +38,7 @@ G.spawnBullet=function(o){
 };
 G.spawnEnemyBullet=function(o){
   if(!o.coopCosmetic){
-    o=Object.assign({},o,{damage:(o.damage||0)*N.skillOf(G.run?.skill).strength});
+    o=Object.assign({},o,{damage:(o.damage||0)*N.skillOf(G.run?.skill).damage});
   }
   const b=Object.assign({
     id:uid('eb_'),x:0,y:0,vx:0,vy:0,angle:0,speed:0,damage:0,size:3,life:4.4,maxLife:4.4,

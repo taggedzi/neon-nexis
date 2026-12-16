@@ -1,7 +1,7 @@
 // Deterministic generation and geometry validation; no browser/build dependency.
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
 const box={window:{NEON:{}},location:{search:''}};vm.createContext(box);
-for(const file of ['util','content','game','driving','ships','world','maps','enemies'])vm.runInContext(fs.readFileSync(require('node:path').join(__dirname,'../js',file+'.js'),'utf8'),box);
+for(const file of ['util','site-difficulty','difficulty','content','game','driving','ships','world','maps','enemies'])vm.runInContext(fs.readFileSync(require('node:path').join(__dirname,'../js',file+'.js'),'utf8'),box);
 const N=box.window.NEON,G=N.Game,W=N.World;
 // Geometry and retained legacy hydration fixtures; current progression save
 // compatibility is exercised by check-progression-persistence.

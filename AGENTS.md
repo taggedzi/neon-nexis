@@ -54,6 +54,8 @@ the project evolves:
 | `index.html` | Page shell, menus, script loading |
 | `css/style.css` | UI layout and visual styling |
 | `js/util.js` | Shared helpers, storage, settings utilities |
+| `js/site-difficulty.js` | Site difficulty numbers an admin edits before publish |
+| `js/difficulty.js` | Validates that file and applies the ramp |
 | `js/content.js` | Weapons, enemies, modifiers, balance data |
 | `js/assets.js`, `js/audio.js` | Procedural visuals and audio |
 | `js/input.js` | Keyboard, mouse, controller, remapping |
