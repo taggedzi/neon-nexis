@@ -139,4 +139,28 @@ commit is the rebase of `a53b962`. Dependabot alert 3 state is `fixed` as of
 2026-11-01T20:36:30Z. Browsers exercised before the merge were headless
 Chromium 156.0.8078.4 and Firefox 157.0.
 
-Remaining: none.
+Remaining: none for alert 3.
+
+## Follow-up — 2026-12-16
+
+Dependabot alerts 5 (`GHSA-cf2h-pxjq-68xw`) and 9 (`GHSA-c859-jr93-m5j4`)
+apply to `minimatch` 11.0.3. Those need 11.0.8. `GHSA-3924-r96c-gp9w` also
+applies through 11.0.9 and needs 11.0.10. The override moved from 11.0.3 to
+11.0.13. ESLint stays at 10.13.0 because 10.17.0 still declares `minimatch`
+`^11.0.5`, which includes 11.0.5 through 11.0.7.
+The same change pins `cross-spawn` 7.1.2 and `terser` 5.51.3 for alerts 6, 7,
+8, and 10. See the 2026-12-16 decision in `docs/decisions.md`.
+
+Checks on 2026-12-16, Node 26.15.0, npm 12.2.3, Windows:
+
+- `npm ls` shows one `cross-spawn` 7.1.2, one `minimatch` 11.0.13, and one
+  `terser` 5.51.3. All are development dependencies.
+- `npm audit` reports 0 vulnerabilities.
+- `npm run check` passed. Syntax and lint passed. Unit checks passed.
+  Playwright 1.64.1 ran 222 browser tests: 220 passed and 2 skipped, in 13.6
+  minutes. Chromium 156.0.8078.4 and Firefox 157.0. PHP 8.4.13 served the
+  suite on 127.0.0.1:4173 and 127.0.0.1:4174.
+- `git diff --check` passed.
+
+The two skipped tests are the existing scripted progression measurements.
+Dependabot alerts stay open until this branch is on main.
